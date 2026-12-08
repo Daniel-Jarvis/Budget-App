@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1200</width>
+    <height>800</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Expense and Budgeting App</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true"/>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QHBoxLayout" name="horizontalLayout">
+    <property name="leftMargin">
+     <number>0</number>
+    </property>
+    <property name="topMargin">
+     <number>0</number>
+    </property>
+    <property name="rightMargin">
+     <number>0</number>
+    </property>
+    <property name="bottomMargin">
+     <number>0</number>
+    </property>
+    <item>
+     <widget class="ExpandingSidebar" name="sidebar" native="true"/>
+    </item>
+    <item>
+     <widget class="QStackedWidget" name="contentStack">
+      <property name="currentIndex">
+       <number>0</number>
+      </property>
+      <widget class="HomePane" name="homePane"/>
+      <widget class="ExpensePane" name="expensePane"/>
+      <widget class="IncomePane" name="incomePane"/>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1200</width>
+     <height>22</height>
+    </rect>
+   </property>
+   <widget class="QMenu" name="menuExpenses">
+    <property name="title">
+     <string>Expenses</string>
+    </property>
+    <addaction name="actionExpenseCategories"/>
+    <addaction name="actionRecurringExpense"/>
+    <addaction name="actionAmortizedExpense"/>
+   </widget>
+   <addaction name="menuExpenses"/>
+  </widget>
+  <action name="actionExpenseCategories">
+   <property name="text">
+    <string>Expense Categories</string>
+   </property>
+  </action>
+  <action name="actionTest">
+   <property name="text">
+    <string>Test</string>
+   </property>
+  </action>
+  <action name="actionPie">
+   <property name="text">
+    <string>Pie</string>
+   </property>
+  </action>
+  <action name="actionRecurringExpense">
+   <property name="text">
+    <string>Add Recurring Expense</string>
+   </property>
+  </action>
+  <action name="actionAmortizedExpense">
+   <property name="text">
+    <string>Add Amortized Expense</string>
+   </property>
+  </action>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>IncomePane</class>
+   <extends>QWidget</extends>
+   <header location="global">income/incomepane.h</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>ExpensePane</class>
+   <extends>QWidget</extends>
+   <header location="global">expense/expensepane.h</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>ExpandingSidebar</class>
+   <extends>QWidget</extends>
+   <header location="global">expandingsidebar.h</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>HomePane</class>
+   <extends>QWidget</extends>
+   <header location="global">home/homepane.h</header>
+   <container>1</container>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>
